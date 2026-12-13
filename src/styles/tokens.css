@@ -1,0 +1,37 @@
+/*
+  PALETTE: every literal below was sampled from a file in this repo. No other colour literal exists in the project.
+  logo  = brand/LOGO POLYXIUM PNG...png   (colourtype 6, 89.2% fully transparent, transparent pixels are pure black)
+  cloud = brand/LOGO POLYXIUM JPG.jpg.jpeg (opaque mark on sky; same pixels as brand/LOGO POLYXIUM PNG.png)
+  slide = reference/POLYXIUM 1.jpg.jpeg    (slides 1-6 share one backdrop)
+*/
+:root {
+  --color-bg: #0a0302;        /* slide, dominant shadow 7.5% */
+  --color-bg-2: #170603;      /* slide, dominant 16.8% */
+  --color-panel: #260904;     /* slide 9.1% */
+  --color-panel-2: #360a04;   /* slide 4.6% */
+  --color-smoke: #1d1d1c;     /* cloud 4.0% */
+  --color-cloud: #362b27;     /* cloud 14.8% */
+  --color-ink: #fdfdfc;       /* slide headline white */
+  --color-ink-warm: #fee6dd;  /* slide headline edge */
+  --color-accent: #fb5700;    /* logo, dominant 20.6% */
+  --color-accent-2: #fb6700;  /* logo 19.8% */
+  --color-accent-3: #fb7701;  /* logo 15.2% */
+  --color-amber: #fb9609;     /* logo 6.2% */
+  --color-gold: #fba715;      /* logo 3.3% */
+  --color-glow: #fef587;      /* logo rim highlight; also the "price up" colour */
+  --color-down: #e61a02;      /* slide sky red; the "price down" colour */
+  --color-ember-red: #d61802; /* slide sky red, deepest */
+  --color-rust: #771a01;      /* logo side wall 1.8% */
+  --color-rust-2: #581402;    /* logo side wall 1.2% */
+
+  --line: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --line-2: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --ink-2: color-mix(in srgb, var(--color-ink) 82%, transparent);
+  --muted: color-mix(in srgb, var(--color-ink) 66%, transparent);
+  --dim: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  --shade: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  --grad: linear-gradient(92deg, var(--color-glow) 0%, var(--color-gold) 30%, var(--color-accent) 68%, var(--color-down) 100%);
+  --sans: 'Instrument Sans', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Geist Mono', 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}

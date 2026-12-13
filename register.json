@@ -1,0 +1,24 @@
+{
+  "name": { "state": "stated", "value": "Polyxium", "source": "client statement", "recorded": "2026-12-13" },
+  "domain": { "state": "stated", "value": "polyxium.xyz", "url": "https://polyxium.xyz", "source": "client statement", "recorded": "2026-12-13" },
+  "chain": {
+    "state": "stated",
+    "value": { "name": "Robinhood Chain", "id": 4663, "hex": "0x1237", "rpc": "https://rpc.mainnet.chain.robinhood.com" },
+    "source": "client statement",
+    "scope": "batch-level",
+    "recorded": "2026-12-13"
+  },
+  "ca": { "state": "absent", "recorded": "2026-12-13" },
+  "x": { "state": "absent", "recorded": "2026-12-13" },
+  "github": { "state": "absent", "recorded": "2026-12-13" },
+  "market-source": {
+    "state": "stated",
+    "value": "robinhood",
+    "url": "https://api.geckoterminal.com/api/v2",
+    "source": "client statement",
+    "recorded": "2026-12-13"
+  },
+  "stock-token-count": { "state": "unconfirmed", "note": "Appears on a brand slide; no source to check it against.", "recorded": "2026-12-13" },
+  "app": { "state": "absent", "recorded": "2026-12-13" },
+  "contract-review": { "state": "absent", "recorded": "2026-12-13" }
+}

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polyxium | Reserves arranged by price bucket</title>
+<meta name="description" content="Polyxium is a liquidity design aimed at Robinhood Chain: reserves sit inside discrete price buckets, fees react to turbulence, and providers choose their own layout.">
+<meta name="theme-color" content="{{theme}}">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="brand/polyxium-mark.png" as="image">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script defer src="ui.js"></script>
+<script defer src="market.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="tint" aria-hidden="true"><i class="t-dusk"></i><i class="t-dawn"></i></div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#hero"><img src="brand/polyxium-mark-96.png" alt="" width="30" height="30"><span>Polyxium</span></a>
+    <nav class="top-links" aria-label="Sections">
+      <a href="#why">Method</a>
+      <a href="#markets">Board</a>
+      <a href="#numbers">Readings</a>
+      <a href="#how">Walkthrough</a>
+      <a href="#network">Network</a>
+    </nav>
+    <div class="top-right">{{social:x}}{{social:github}}</div>
+  </div>
+  {{caBar}}
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-pin">
+      <div class="layer" data-depth="10" data-story="sky" aria-hidden="true"><img class="scene-img" src="brand/polyxium-scene.jpg" alt=""></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="layer mesh" data-depth="26" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-story="copy">
+          <p class="pill"><i class="dot" aria-hidden="true"></i>Robinhood Chain design, undeployed</p>
+          <h1 class="hero-title"><span class="ln">Reserves,</span><span class="ln grad">sorted by price</span></h1>
+          <p class="plates"><a class="plate plate-dark" href="#network">Robinhood Chain</a><a class="plate plate-fire" href="#why">Price buckets</a></p>
+          <p class="hero-sub">Polyxium slices each market into narrow price buckets. Orders filled from one bucket share a single rate, charges stiffen during turbulence, and depositors choose among Spot, Curve and Bid-Ask layouts.</p>
+          <div class="cta">
+            <a class="btn btn-fire btn-lg btn-glow" href="#markets">View the board <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost btn-lg" href="#how">Walk through it</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b data-count="{{chainId}}">{{chainId}}</b><span>Network identifier</span></div>
+            <div class="stat"><b data-count="3">3</b><span>Deposit layouts</span></div>
+          </div>
+        </div>
+        <div class="hero-art" id="hero-art" data-depth="-18" data-story="art">
+          <div class="mark-float"><div class="shards" id="shards"><img src="brand/polyxium-mark.png" alt="Polyxium mark: an eight-spoked orange wheel" width="800" height="800"></div></div>
+          <i class="beam b1" aria-hidden="true"></i><i class="beam b2" aria-hidden="true"></i>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#why">Scroll</a>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow">The method</p>
+        <h2 class="big">Depth, <span class="grad">pinned down</span></h2>
+        <p class="lede">Funds rest at chosen levels and nowhere else.</p>
+      </header>
+
+      <div class="duo">
+        <div class="duo-copy" data-reveal>
+          <h3>One level, one rate</h3>
+          <p>A bucket quotes a fixed rate. Orders draw from it until empty, then move along to its neighbour. Size that fits inside causes no price drift.</p>
+          <a class="link-arrow" href="#how">Trace an order <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="panel" data-reveal data-spot>
+          <div class="card" id="pool-card">
+            <div class="card-head"><span class="orb" aria-hidden="true"></span><div><b>Asset A / Asset B</b><small>Bucketed reserve</small></div><span class="tag">Illustration</span></div>
+            <div class="bins" id="pool-bins" aria-hidden="true"></div>
+            <div class="card-foot"><span class="key"><i></i>Asset B</span><span class="key hot"><i></i>Asset A</span><span class="note-chip" id="pool-note">Orders meet the lit bucket</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo flip">
+        <div class="duo-copy" data-reveal>
+          <h3>Choose a <span class="grad">silhouette</span></h3>
+          <p>Spot lays funds out flat. Curve crowds them around today's level. Bid-Ask parks them toward both ends. Width is yours to set.</p>
+          <a class="link-arrow" href="#how">Try the layouts <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="panel" data-reveal data-spot>
+          <div class="card" id="shape-card">
+            <div class="tabs" role="tablist" aria-label="Deposit layouts">
+              <button type="button" role="tab" data-s="spot" aria-selected="true">Spot</button>
+              <button type="button" role="tab" data-s="curve" aria-selected="false">Curve</button>
+              <button type="button" role="tab" data-s="bidask" aria-selected="false">Bid-Ask</button>
+            </div>
+            <div class="bins tall" id="shape-bins" aria-hidden="true"></div>
+            <p class="range" aria-hidden="true"><span>Min<b id="shape-min"></b></span><i></i><span>Max<b id="shape-max"></b></span></p>
+            <p class="shape-note" id="shape-note">Flat coverage, the same weight at every level.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="duo-copy" data-reveal>
+          <h3>Charges that <span class="grad">breathe</span></h3>
+          <p>A steady floor rate applies to all trades. A surge component swells during choppy stretches, then fades as things settle down.</p>
+          <a class="link-arrow" href="#markets">Watch live pairs <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="panel" data-reveal data-spot>
+          <div class="card" id="fee-card">
+            <div class="card-head"><div><b>Trading charge</b><small>Shape only, no real rates</small></div><span class="tag">Illustration</span></div>
+            <p class="gauge"><b id="fee-word">Low</b><small id="fee-state">Quiet conditions</small></p>
+            <svg class="chart" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>
+              <path class="area" id="fee-area" d="M0 120H320Z"/><path class="line" id="fee-line" d="M0 100H320"/><line class="floor" x1="0" x2="320" y1="100" y2="100"/>
+            </svg>
+            <div class="card-foot"><span class="key"><i></i>Floor</span><span class="key hot"><i></i>Surge</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="markets" id="markets">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow">Market board</p>
+        <h2 class="big">What is moving <span class="grad">right now</span></h2>
+        <p class="lede">Robinhood Chain activity, supplied by GeckoTerminal.</p>
+      </header>
+    </div>
+    <div class="marquee" id="marquee" aria-hidden="true"><div class="mq-row"><div class="mq-track"></div></div><div class="mq-row"><div class="mq-track"></div></div><div class="mq-row"><div class="mq-track"></div></div></div>
+    <div class="wrap">
+      <div class="board glass" data-reveal>
+        <div class="board-top">
+          <h3>Trending pairs</h3>
+          <p class="pill" id="status" data-status="loading" role="status"><i class="dot" aria-hidden="true"></i><span>Connecting</span></p>
+        </div>
+        <p class="err" id="market-error" hidden></p>
+        <div class="row head" aria-hidden="true"><span>Asset</span><span class="num">Price</span><span class="num">24h move</span><span class="num">24h volume</span><span class="num">Liquidity</span></div>
+        <div class="row own" id="own-row" data-spot>
+          <span class="who"><span class="logo brandlogo"><img src="brand/polyxium-mark-96.png" alt="Polyxium" width="32" height="32"></span><span><b data-f="symbol">Polyxium</b><small data-f="name">{{ownNote}}</small></span></span>
+          <span class="num"><small>Price</small><span data-f="price">· · · · ·</span></span>
+          <span class="num"><small>24h move</small><span data-f="change">· · · · ·</span></span>
+          <span class="num"><small>24h volume</small><span data-f="volume">· · · · ·</span></span>
+          <span class="num"><small>Liquidity</small><span data-f="liquidity">· · · · ·</span></span>
+        </div>
+        <div id="rows" aria-live="off"></div>
+      </div>
+      <p class="fine">Figures describe third-party pools. Listing is neither endorsement nor advice.</p>
+    </div>
+  </section>
+
+  <section class="numbers" id="numbers">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow">Readings</p>
+        <h2 class="big">The board, <span class="grad">added up</span></h2>
+      </header>
+      <div class="num-grid">
+        <div class="tile glass" data-reveal data-spot><p class="cap">Pairs shown</p><p class="tile-v" data-sum="count">&ndash;</p><p class="tile-s">Trending entries above</p></div>
+        <div class="tile glass" data-reveal data-spot><p class="cap">24h turnover</p><p class="tile-v" data-sum="volume">&ndash;</p><p class="tile-s">Combined across them</p></div>
+        <div class="tile glass" data-reveal data-spot><p class="cap">Reserves</p><p class="tile-v" data-sum="liquidity">&ndash;</p><p class="tile-s">Combined across them</p></div>
+        <div class="tile glass" data-reveal data-spot><p class="cap">Climbers</p><p class="tile-v" data-sum="up">&ndash;</p><p class="tile-s">Higher than a day earlier</p></div>
+      </div>
+      <div class="own-pools glass" data-reveal data-spot>
+        <div><p class="cap">Polyxium pools</p><p>Deployment has not happened, so this tally stays empty.</p></div>
+        <span class="tag">Pending</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Walkthrough</p>
+        <h2 class="big">Three moves, <span class="grad">one placement</span></h2>
+      </header>
+      <div class="how-grid">
+        <div class="how-stage">
+          <div class="stage panel" id="stage" data-step="0">
+            <div class="scene s0">
+              <div class="field"><span>First asset</span><b>Asset A</b></div>
+              <div class="field"><span>Second asset</span><b>Asset B</b></div>
+              <div class="widths" id="widths"><span>XS</span><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div>
+              <p class="hint">gap between buckets</p>
+            </div>
+            <div class="scene s1">
+              <div class="bins tall" id="how-bins" aria-hidden="true"></div>
+              <div class="handles"><i></i><i></i></div>
+              <p class="hint">curve layout</p>
+            </div>
+            <div class="scene s2">
+              <div class="field"><span>Position</span><b id="earn-state">Waiting</b></div>
+              <div class="field"><span>Charges</span><b>Accruing to you</b></div>
+              <div class="meter"><i id="earn-bar"></i></div>
+              <p class="hint">illustration, no real values</p>
+            </div>
+          </div>
+        </div>
+        <div class="how-steps">
+          <article class="step on" data-step="0"><h3>Match two assets, set spacing</h3><p>Tight spacing suits calm combinations. Wider spacing suits jumpy ones.</p><b class="big-word">Any combination</b><small>anyone should be able to open one</small></article>
+          <article class="step" data-step="1"><h3>Sketch your span</h3><p>Select a layout and drag its edges. Asset B fills levels beneath today's rate, Asset A those overhead.</p><b class="big-word">Three layouts</b><small>Spot, Curve, Bid-Ask</small></article>
+          <article class="step" data-step="2"><h3>Collect while trades pass</h3><p>Activity inside your span pays its charge to you. Reshape or exit whenever it suits.</p><b class="big-word">Still yours</b><small>no lock-up is planned</small></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="net" id="network">
+    <div class="wrap net-grid">
+      <div class="net-copy" data-reveal>
+        <p class="eyebrow">Wallet setup</p>
+        <h2 class="big-2">Add the network <span class="grad">by hand</span></h2>
+        <p class="lede-sm">Custom-capable wallets connect to Robinhood Chain using these details.</p>
+        <ol class="steps">
+          <li><b>Find the custom network form</b><span>Usually under settings, beside the list of saved networks.</span></li>
+          <li><b>Name it</b><span>Robinhood Chain</span></li>
+          <li><b>Paste the endpoint</b><span class="mono">{{rpc}}</span></li>
+          <li><b>Enter the identifier, then save</b><span class="mono">{{chainId}} (hex {{chainHex}})</span></li>
+        </ol>
+        <button class="copper" type="button" data-copy="{{rpc}}" data-done="Endpoint copied">Copy RPC endpoint</button>
+        <ul class="facts"><li>Chain {{chainId}}</li><li>{{chainHex}}</li><li>Public endpoint</li></ul>
+      </div>
+      <div data-reveal>
+        <div class="phones">
+          <div class="phone is-on" data-screen="0" aria-hidden="true"><div class="screen">
+            <b class="title">Custom network</b>
+            <div class="field">Name<b>Robinhood Chain</b></div>
+            <div class="field">Endpoint<b>{{rpc}}</b></div>
+            <div class="field">Identifier<b>{{chainId}}</b></div>
+            <div class="fake-btn">Save</div>
+          </div></div>
+          <div class="phone" data-screen="1" aria-hidden="true"><div class="screen">
+            <b class="title">Saved</b>
+            <img class="badge" src="brand/polyxium-mark.png" alt="" width="110" height="110">
+            <div class="field">Active network<b>Robinhood Chain</b></div>
+            <div class="fake-btn">Done</div>
+          </div></div>
+        </div>
+        <div class="dots" role="group" aria-label="Example screens"><button type="button" data-to="0" aria-pressed="true" aria-label="Form preview"></button><button type="button" data-to="1" aria-pressed="false" aria-label="Saved preview"></button></div>
+        <p class="phones-note">Mock-up; wallets differ</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sec" id="review">
+    <div class="wrap">
+      <div class="band glass" data-reveal data-spot>
+        <div>
+          <p class="eyebrow">Contract review</p>
+          <h2 class="big-3">Trust <span class="grad">comes later</span></h2>
+          <p class="lede-sm">No contracts exist to inspect. Findings will appear here once there is something real to point at.</p>
+        </div>
+        <span class="btn btn-ghost" aria-disabled="true">Review pending</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sec last" id="token">
+    <div class="wrap">
+      <div class="band glass" data-reveal data-spot>
+        <div>
+          <p class="eyebrow">Token</p>
+          <h2 class="big-2">The Polyxium token <span class="grad">{{tokenHead}}</span></h2>
+          <p class="lede-sm">Genuine addresses appear solely within this page's top bar. Copies circulating elsewhere should be treated as fake.</p>
+        </div>
+        <div class="band-cta">{{caBand}}{{followX}}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <div class="layer" aria-hidden="true"><img class="scene-img" src="brand/polyxium-scene.jpg" alt="" loading="lazy"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap final-grid">
+      <div data-reveal>
+        <p class="eyebrow">Polyxium</p>
+        <h2 class="final-title"><span>Place funds</span><span class="grad">with intent</span></h2>
+        <p class="final-sub">Study the layouts now; contracts arrive later.</p>
+        <div class="cta">
+          <a class="btn btn-fire btn-lg btn-glow" href="#how">Start the walkthrough <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost btn-lg" href="#network">Wallet setup</a>
+        </div>
+      </div>
+      <div class="final-mark" id="final-mark">
+        <img src="brand/polyxium-logo.png" alt="" width="2000" height="2000" loading="lazy">
+        <p class="wordmark" aria-label="Polyxium">{{wordmark}}</p>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="foot-l"><img src="brand/polyxium-mark-96.png" alt="" width="22" height="22"><b>Polyxium</b><span class="mono">{{domain}}</span></div>
+      <div class="foot-r">
+        <a href="#markets">Board</a><a href="#how">Walkthrough</a><a href="#network">Network</a>
+        {{foot:github}}{{foot:x}}
+      </div>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

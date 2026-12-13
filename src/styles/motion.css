@@ -1,0 +1,154 @@
+/* keyframes, the entrance, the descent, the dark gate, and the reduced-motion switch */
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px) rotate(1deg); } }
+@keyframes liquid { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes breathe { from { transform: scale(.9); opacity: .65; } to { transform: scale(1.08); opacity: 1; } }
+@keyframes plate-sheen { 0% { transform: translateX(0) skewX(-18deg); } 26%, 100% { transform: translateX(520%) skewX(-18deg); } }
+@keyframes copper-sheen { 0%, 64% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(560%) skewX(-20deg); } }
+@keyframes ask { 0% { opacity: .9; transform: scale(1); } 70%, to { opacity: 0; transform: scale(1.18, 1.5); } }
+@keyframes cue { 0% { transform: translateY(-100%); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(260%); opacity: 0; } }
+@keyframes lit { 0% { opacity: 0; transform: scaleX(0); } 35% { opacity: 1; } to { opacity: 0; transform: scaleX(1); } }
+@keyframes bin-hit { 30% { filter: brightness(1.6); } }
+@keyframes mq { to { transform: translateX(-50%); } }
+@keyframes tile-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+@keyframes flash { 0% { transform: translateY(0); } 30% { transform: translateY(-3px) scale(1.06); color: var(--color-ink); text-shadow: 0 0 14px var(--color-accent); } to { transform: none; } }
+@keyframes ownPulse { 0%, 100% { box-shadow: inset 0 0 0 0 transparent; background-color: color-mix(in srgb, var(--color-accent) 6%, transparent); } 50% { box-shadow: inset 18px 0 34px -18px var(--color-accent); background-color: color-mix(in srgb, var(--color-accent) 15%, transparent); } }
+@keyframes hd-l { from { left: 44%; } }
+@keyframes hd-r { from { right: 44%; } }
+@keyframes letter { 0% { opacity: 0; transform: translate(.6em, .2em) skew(-16deg); filter: blur(4px); } 60% { opacity: 1; filter: none; } to { opacity: 1; transform: none; filter: none; } }
+@keyframes light { 0%, to { filter: none; } 45% { filter: brightness(1.7) drop-shadow(0 0 14px var(--color-gold)); } }
+@keyframes rise { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 10% { opacity: .9; } 70% { opacity: .5; } to { opacity: 0; transform: translate3d(var(--dx), -105vh, 0); } }
+
+/* sparks behind the sections and over the closing */
+@keyframes btn-sheen { from { opacity: 1; background-position: 130% 0; } to { opacity: 1; background-position: -30% 0; } }
+@keyframes art-sheen { 0% { background-position: 120% 0; opacity: 0; } 8% { opacity: 1; } 30% { background-position: -20% 0; opacity: 1; } 34%, to { background-position: -20% 0; opacity: 0; } }
+
+.sparks { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.final .sparks { position: absolute; z-index: 1; }
+body > .sparks i { animation-duration: calc(var(--t) * 1.5); }
+.sparks i { position: absolute; left: var(--l); bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 0; animation: rise var(--t) linear var(--w) infinite; }
+/* loops run only while their part is on screen */
+[data-zone]:not([data-live]) *, [data-zone]:not([data-live]) *::before, [data-zone]:not([data-live]) *::after { animation-play-state: paused !important; }
+
+/* light that turns as the page scrolls */
+.tint { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.tint i { position: absolute; inset: 0; opacity: 0; }
+.tint .t-dawn { background: radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 70%), radial-gradient(60% 50% at 80% 70%, color-mix(in srgb, var(--color-glow) 10%, transparent), transparent 70%); }
+.tint .t-dusk { background: radial-gradient(90% 70% at 20% 30%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%), radial-gradient(70% 60% at 85% 80%, color-mix(in srgb, var(--color-down) 16%, transparent), transparent 70%); }
+@supports (animation-timeline: scroll()) {
+  .tint .t-dusk { animation: dusk linear both; animation-timeline: scroll(root); }
+  .tint .t-dawn { animation: dawn linear both; animation-timeline: scroll(root); }
+  body > .sparks { animation: sparks-on linear both; animation-timeline: scroll(root); animation-range: var(--hp-b, 40svh) calc(var(--hp-b, 40svh) + 80svh); }
+  .final .layer .scene-img { animation: plate linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+}
+@keyframes dawn { 0%, 60% { opacity: 0; } 92%, to { opacity: 1; } }
+@keyframes sparks-on { from { opacity: 0; } to { opacity: 1; } }
+@keyframes plate { from { transform: translateY(-5%) scale(1.1); } to { transform: translateY(5%) scale(1.1); } }
+@keyframes dusk { 0%, 6% { opacity: 0; } 30%, 62% { opacity: 1; } 85%, to { opacity: .2; } }
+
+/* entrance: a seam of light, the mark spins in, the name writes itself, both travel to their places. 2.5 s × tempo */
+#intro { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; --mh: min(44vh, 58vw, 420px); --in-d: calc(2.5s * var(--in-k, 1)); }
+#intro i, #intro img { position: absolute; display: block; max-width: none; }
+#intro .in-ground { inset: 0; background: radial-gradient(70% 60% at 50% 48%, var(--color-panel), var(--color-bg) 72%); animation: in-ground var(--in-d) linear both; }
+#intro .in-seam { left: 50%; top: 50%; width: min(70vw, 760px); height: 2px; margin: -1px 0 0 calc(min(70vw, 760px) / -2); border-radius: 2px; background: linear-gradient(90deg, transparent, var(--color-amber) 30%, var(--color-ink) 50%, var(--color-gold) 70%, transparent); box-shadow: 0 0 24px var(--color-accent), 0 0 60px var(--color-rust); animation: in-seam var(--in-d) linear both; }
+#intro .in-flare { left: 50%; top: 50%; width: min(110vw, 1300px); height: 180px; margin: -90px 0 0 calc(min(110vw, 1300px) / -2); background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--color-ink-warm) 50%, transparent), color-mix(in srgb, var(--color-accent) 16%, transparent) 45%, transparent 70%); animation: in-flare var(--in-d) linear both; }
+#intro .in-fly { position: absolute; left: 50%; top: 50%; width: 0; height: 0; perspective: 1400px; animation: in-fly var(--in-d) linear both; }
+#intro .in-bloom { width: calc(var(--mh) * 1.9); height: calc(var(--mh) * 1.9); left: calc(var(--mh) * -.95); top: calc(var(--mh) * -.95); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-3) 55%, transparent), color-mix(in srgb, var(--color-accent) 18%, transparent) 50%, transparent 75%); animation: in-bloom var(--in-d) linear both; }
+#intro .in-lock { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; animation: in-lock var(--in-d) linear both; }
+#intro .in-swing { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: in-swing var(--in-d) linear both, in-mark var(--in-d) linear both; }
+#intro .in-spin { position: absolute; width: var(--mh); height: var(--mh); left: calc(var(--mh) / -2); top: calc(var(--mh) / -2); transform-style: preserve-3d; animation: in-spin var(--in-d) linear both; }
+#intro .in-spin img { inset: 0; width: 100%; height: 100%; }
+#intro .in-back { filter: brightness(.55) saturate(1.2); transform: translateZ(calc(var(--d) * -7px)); opacity: .5; }
+#intro .in-face { filter: drop-shadow(0 18px 50px color-mix(in srgb, var(--color-accent) 45%, transparent)); }
+#intro .in-sparks { position: absolute; left: 50%; top: 50%; font-size: 4px; }
+#intro .in-sparks i { left: 0; top: 0; width: var(--z); height: var(--z); border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); opacity: 0; animation: in-spark calc(.95s * var(--in-k, 1)) cubic-bezier(.2, .7, .3, 1) calc((.7s + var(--w)) * var(--in-k, 1)) both; }
+#intro .in-word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translateX(var(--in-nx, 0px)); animation: in-word var(--in-d) linear both; }
+#intro .in-name { display: flex; transform: scale(var(--in-lk, 1)); font-weight: 700; font-size: calc(var(--mh) * .32); line-height: 1; white-space: nowrap; animation: in-name var(--in-d) linear both; }
+#intro .in-name span { display: block; color: transparent; background: linear-gradient(180deg, var(--color-ink), var(--color-ink-warm) 60%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; animation: in-letter calc(.44s * var(--in-k, 1)) cubic-bezier(.16, .9, .3, 1.06) calc((1.04s + var(--i) * 42ms) * var(--in-k, 1)) both, in-glint calc(.5s * var(--in-k, 1)) ease-in-out calc((1.32s + var(--i) * 50ms) * var(--in-k, 1)) both; }
+html[data-intro=skip] #intro { animation: in-out .28s both; }
+
+/* the page's own parts arrive on the same clock */
+html[data-intro=play] .top-in > :not(.brand) { animation: in-drop calc(.64s * var(--in-k)) cubic-bezier(.16, 1, .3, 1) calc(1.86s * var(--in-k)) both; }
+html[data-intro=play] .brand span { animation: in-in calc(.16s * var(--in-k)) linear calc(2.16s * var(--in-k)) both; }
+html[data-intro=play][data-intro-to=hero] .brand img { animation: in-in calc(.4s * var(--in-k)) linear calc(1.9s * var(--in-k)) both; }
+html[data-intro=play][data-intro-to=header] .brand img { animation: in-in calc(.12s * var(--in-k)) linear calc(2.4s * var(--in-k)) both; }
+html[data-intro=play] .hero-copy > * { animation: in-rise calc(.76s * var(--in-k)) cubic-bezier(.16, 1, .3, 1) calc(1.9s * var(--in-k)) both; }
+html[data-intro=play][data-intro-to=hero] .hero-art { animation: in-target calc(.5s * var(--in-k)) linear calc(2.3s * var(--in-k)) both; }
+html[data-intro=play] :is(.scroll-cue, #stars) { animation: in-in calc(.7s * var(--in-k)) calc(2.1s * var(--in-k)) both; }
+html[data-intro=play] section[data-intro-here] > * { animation: in-rise calc(.76s * var(--in-k)) cubic-bezier(.16, 1, .3, 1) calc(1.9s * var(--in-k)) both; }
+
+@keyframes in-ground { 0%, 71.2% { opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 90%, to { opacity: 0; } }
+@keyframes in-seam { 0% { opacity: 0; transform: scaleX(0) scaleY(0); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 16% { opacity: 1; transform: none; } 27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 40%, to { opacity: 0; transform: scaleX(2.4) scaleY(1.2); } }
+@keyframes in-flare { 0%, 27% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .4); } 50%, to { opacity: 0; transform: scaleX(1.25) scaleY(.5); } }
+@keyframes in-fly { 0%, 74% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .12, 1); } 97%, to { transform: translate3d(var(--in-fx, 0px), var(--in-fy, 0px), 0) scale(var(--in-fk, .6)); } }
+@keyframes in-bloom { 0%, 3% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 36%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); } to { opacity: 0; transform: scale(1.3); } }
+@keyframes in-lock { 0%, 35.2% { transform: none; animation-timing-function: cubic-bezier(.62, 0, .22, 1); } 55.2%, to { transform: translate3d(var(--in-lx, 0px), 0, 0) scale(var(--in-lk, 1)); } }
+@keyframes in-mark { 0%, 4.8% { opacity: 0; animation-timing-function: cubic-bezier(.3, 0, .6, 1); } 17.6%, 96.8% { opacity: 1; } to { opacity: 0; } }
+@keyframes in-swing { 0%, 74% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); } 86% { transform: rotateX(10deg) rotateY(-16deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); } 96.8%, to { transform: none; } }
+@keyframes in-spin { 0%, 4.8% { transform: translateZ(calc(var(--mh) * -2.2)) rotateY(-210deg) rotateX(14deg); animation-timing-function: cubic-bezier(.12, .78, .18, 1); } 42%, to { transform: none; } }
+@keyframes in-spark { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } to { opacity: 0; transform: translate3d(var(--x), var(--y), 0) scale(.3); } }
+@keyframes in-word { 0%, 66% { transform: translate(-50%, -50%) translateX(var(--in-nx, 0px)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } 86%, to { transform: translate(-50%, -50%) translateX(var(--in-nx, 0px)) translate3d(var(--in-tx, 0px), var(--in-ty, 0px), 0) scale(var(--in-tk, .2)); } }
+@keyframes in-name { 0%, 79% { opacity: 1; } 86%, to { opacity: 0; } }
+@keyframes in-letter { 0% { opacity: 0; transform: translate(.7em, .2em) skew(-18deg); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes in-glint { 0%, to { filter: none; } 40% { filter: brightness(1.9) drop-shadow(0 0 12px var(--color-ink-warm)); } }
+@keyframes in-out { to { opacity: 0; } }
+@keyframes in-drop { 0% { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes in-rise { 0% { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes in-in { 0% { opacity: 0; } to { opacity: 1; } }
+@keyframes in-target { 0% { opacity: .03; } to { opacity: 1; } }
+
+/* descent from the hero's Scroll button. 1.9 s */
+#descend { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; --dh: min(30vh, 34vw, 280px); --dy: 44%; }
+#descend i, #descend img { position: absolute; display: block; max-width: none; }
+#descend .dn-ground { left: 0; right: 0; top: 0; height: 100%; background: radial-gradient(70% 60% at 50% 46%, var(--color-panel), var(--color-bg) 72%); transform: translateY(-101%); animation: dn-ground 1.9s linear both; }
+#descend .dn-ground::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to top, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent); animation: dn-edge 1.9s linear both; }
+#descend .dn-ground::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--color-amber) 25%, var(--color-ink) 50%, var(--color-gold) 75%, transparent); box-shadow: 0 0 24px var(--color-accent), 0 0 60px var(--color-rust); animation: dn-edge 1.9s linear both; }
+#descend .dn-beam { left: 50%; top: 0; width: 2px; height: var(--dy); margin-left: -1px; transform-origin: 50% 0; background: linear-gradient(to bottom, transparent, var(--color-ink-warm) 45%, var(--color-ink)); box-shadow: 0 0 18px var(--color-accent); animation: dn-beam 1.9s linear both; }
+#descend .dn-drop { position: absolute; left: 50%; top: var(--dy); width: 0; height: 0; perspective: 900px; animation: dn-drop 1.9s linear both; }
+#descend .dn-tumble { position: absolute; width: var(--dh); height: var(--dh); left: calc(var(--dh) / -2); top: calc(var(--dh) / -2); transform-style: preserve-3d; animation: dn-tumble 1.9s linear both; }
+#descend .dn-mark { inset: 0; width: 100%; height: 100%; transform-origin: 50% 92%; filter: drop-shadow(0 16px 40px color-mix(in srgb, var(--color-accent) 45%, transparent)); animation: dn-squash 1.9s linear both; }
+#descend .dn-shadow, #descend .dn-wave { left: 50%; top: calc(var(--dy) + var(--dh) * .44); width: calc(var(--dh) * 1.1); height: calc(var(--dh) * .22); margin: calc(var(--dh) * -.11) 0 0 calc(var(--dh) * -.55); border-radius: 50%; }
+#descend .dn-shadow { background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-3) 60%, transparent), transparent); animation: dn-shadow 1.9s linear both; }
+#descend .dn-wave { border: 2px solid var(--color-ink-warm); box-shadow: 0 0 22px var(--color-accent), inset 0 0 14px var(--color-accent); animation: dn-wave 1.9s linear both; }
+#descend .dn-w2 { animation-name: dn-wave2; }
+#descend .dn-sparks { position: absolute; left: 50%; top: calc(var(--dy) + var(--dh) * .42); }
+#descend .dn-sparks i { left: 0; top: 0; width: var(--z); height: var(--z); border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); opacity: 0; animation: dn-spark .9s linear calc(.76s + var(--w)) both; }
+#descend .dn-label { position: absolute; left: 50%; top: calc(var(--dy) + var(--dh) * .5 + 58px); display: flex; transform: translateX(-50%); font-family: var(--mono); font-size: clamp(14px, 1.45vw, 20px); letter-spacing: .34em; text-transform: uppercase; color: var(--color-ink-warm); white-space: nowrap; }
+#descend .dn-label span { display: block; opacity: 0; text-shadow: 0 0 18px var(--color-accent); animation: dn-letter .5s cubic-bezier(.2, .8, .3, 1.25) calc(.98s + var(--i) * 36ms) both, dn-out .26s ease-in calc(1.38s + var(--i) * 12ms) forwards; }
+#descend .dn-label::after { content: ''; position: absolute; left: 0; right: .34em; bottom: -14px; height: 1px; background: linear-gradient(90deg, transparent, var(--color-ink-warm) 30%, var(--color-ink) 50%, var(--color-ink-warm) 70%, transparent); transform: scaleX(0); animation: dn-line .6s cubic-bezier(.16, 1, .3, 1) 1.12s both, dn-out .26s ease-in 1.4s forwards; }
+html[data-descend=skip] #descend { animation: dn-fade .25s both; }
+html[data-descend=play] section[data-intro-here] > * { animation: dn-rise .72s cubic-bezier(.16, 1, .3, 1) 1.06s both; }
+html[data-descend=play] section[data-intro-here] > :nth-child(2) { animation-delay: 1.14s; }
+html[data-descend=play] section[data-intro-here] > :nth-child(n+3) { animation-delay: 1.22s; }
+
+@keyframes dn-ground { 0% { transform: translateY(-101%); animation-timing-function: cubic-bezier(.7, 0, .3, 1); } 18%, 72% { transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 92%, to { transform: translateY(-101%); } }
+@keyframes dn-edge { 0%, 15% { opacity: 1; } 22%, 70% { opacity: 0; } 75%, 89% { opacity: 1; } 93%, to { opacity: 0; } }
+@keyframes dn-beam { 0%, 11% { opacity: 0; transform: scaleY(0); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 26% { opacity: 1; transform: none; } 38% { opacity: .9; transform: none; } 48%, to { opacity: 0; transform: scaleY(.15) translateY(-40%); } }
+@keyframes dn-drop { 0%, 16% { transform: translate3d(0, calc(-50vh - var(--dh)), 0); animation-timing-function: cubic-bezier(.55, 0, .95, .55); } 40% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 48% { transform: translate3d(0, calc(var(--dh) * -.14), 0); animation-timing-function: cubic-bezier(.55, 0, .9, .5); } 55%, 74% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .55); } 92%, to { transform: translate3d(0, calc(58vh + var(--dh)), 0); } }
+@keyframes dn-tumble { 0%, 16% { transform: rotateX(-250deg) rotateZ(-16deg); animation-timing-function: cubic-bezier(.3, .25, .35, 1); } 40%, 74% { transform: none; animation-timing-function: cubic-bezier(.5, 0, 1, .6); } 92%, to { transform: rotateX(55deg) rotateZ(6deg); } }
+@keyframes dn-squash { 0%, 39.5% { transform: none; } 42.5% { transform: scale(1.16, .82); } 48% { transform: scale(.95, 1.06); } 54% { transform: scale(1.03, .98); } 58%, to { transform: none; } }
+@keyframes dn-shadow { 0%, 16% { opacity: 0; transform: scale(.2); animation-timing-function: cubic-bezier(.55, 0, .95, .55); } 40% { opacity: 1; transform: none; } 43% { transform: scale(1.18, 1); } 48% { opacity: .7; transform: scale(.86); } 55%, 72% { opacity: .85; transform: none; } 84%, to { opacity: 0; transform: scale(.3); } }
+@keyframes dn-wave { 0%, 40% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 41% { opacity: 1; } 64%, to { opacity: 0; transform: scale(2.8); } }
+@keyframes dn-wave2 { 0%, 44% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 45% { opacity: .65; } 72%, to { opacity: 0; transform: scale(4); } }
+@keyframes dn-spark { 0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.15, .7, .35, 1); } 8% { opacity: 1; } 55% { opacity: 1; transform: translate3d(calc(var(--x) * .75), var(--y), 0); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } to { opacity: 0; transform: translate3d(var(--x), calc(var(--y) * .35 + 40px), 0) scale(.4); } }
+@keyframes dn-letter { 0% { opacity: 0; transform: translateY(-1.3em); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes dn-line { to { transform: none; } }
+@keyframes dn-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-.7em); } }
+@keyframes dn-fade { to { opacity: 0; } }
+@keyframes dn-rise { from { opacity: 0; transform: translateY(64px); } to { opacity: 1; transform: none; } }
+
+/* menu jumps: dark for .3 s, move, lift */
+#gate { position: fixed; inset: 0; z-index: 300; background: var(--color-bg); pointer-events: none; animation: gate .3s cubic-bezier(.5, 0, .2, 1) both; }
+@keyframes gate { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #intro, #descend, #gate, .sparks, .tint { display: none !important; }
+  .hero { --hrun: 0px; }
+  .wordmark span { opacity: 1; }
+  .mq-row { overflow-x: auto; scrollbar-width: none; }
+}
